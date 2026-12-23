@@ -1,29 +1,18 @@
-# Antigravity で OS をゼロから作る実験を読み解く
+# Gemini で進める業務アプリ開発
 
-[Google Antigravity チームの公開記事（2026年5月19日）](https://antigravity.google/blog/google-antigravity-built-an-os/)を基にした、日本語の実験計画と記録用テンプレートです。OS の実装、ゲーム本体、エージェントを起動する設定やスクリプトは含みません。記録はすべて未実施です。
+配送先の件数制限を例に、調査・判断・実装・検証・レビューを分けるための日本語テンプレートです。このリポジトリにアプリ本体や CI 設定は含まれません。
 
-## Google が報告したこと
+## 使い始める
 
-Antigravity 2.0 と Gemini 3.5 Flash を使い、FreeDoom を動かせる OS を新規に構築しました。実行時の依頼は1回で、途中の人による追加指示や修正はありませんでした。事前に役割や制約を定義する数千行の指示が用意されていました。
+1. 対象リポジトリで既存規約と照合し、`.agents/skills/route-development/` と `docs/` を取り込みます。別案件ではスキル名と説明、業務例、ID、件数を置き換えます。
+2. [依頼文の「調査」](docs/prompts.md)を使い、[スキルの入口](.agents/skills/route-development/SKILL.md)から参照先をたどらせます。DB 定義とテストコマンドを実環境で確認します。
+3. [仕様](docs/product-specs/index.md)と[設計](docs/design-docs/index.md)を確認し、担当者が数え方と変更範囲を[実行計画](docs/exec-plans/active/route-limit.md)に記録します。
+4. 承認後に実装を依頼し、[テスト結果](docs/testing.md)と[PR の確認項目](docs/review.md)を照合します。取り込みは人間が判断します。
 
-| 指標 | 公表値 |
-|---|---|
-| 専門的な役割 | 7種類 |
-| サブエージェント | 延べ93体。並列度の指定ではありません |
-| モデル呼び出し | 15,314回 |
-| 当時の API 料金換算 | 916.92米ドル。再現時の予算保証はありません |
+例題では **配送先300件まで計算可能、301件以上で拒否** とします。注文の重複の扱いは未決です。Markdown の指示だけでは書き込みやマージを強制的に阻止できません。確実に作業を分ける場合は調査を読み取り専用で行い、承認後に別タスクで編集を許可します。
 
-初期の試行で過去の会話の参照が判明し、対策を講じて新しい試行でも動作を確認したと報告されています。高度なマルチスレッドやハードウェアアクセラレーションなどには未対応です。一般の業務開発における生産性比較には使えません。
+## 参考にした範囲
 
-## このリポジトリで試すこと
+[Google ADK 開発チームの公開記事](https://developers.googleblog.com/en/optimizing-a-200000-line-python-codebase-overnight-with-gemini-4-argon/)を参考に、作業別の短い SKILL.md、必要時に読む references、変更前後の測定、未マージの PR という進め方を採用しました。[Google のスキル一覧](https://github.com/google/adk-python/tree/main/.agents/skills)も参照できます。
 
-以下のファイル名、役割別の依頼文、マイルストーン、仮想環境の選択、停止条件は社内案です。Google が使用した指示全文と実際のディレクトリ構成は記事に掲載されていません。
-
-1. 人が [GOAL.md](GOAL.md) で対象と上限を決め、[TEAM.md](TEAM.md) で担当と権限を確認します。
-2. [prompts.md](prompts.md) の開始例を使い、[工程](docs/milestones.md)と[部品間の契約](docs/interfaces.md)を具体化します。
-3. [進捗](docs/progress.md)を更新し、必要に応じて[交代](docs/handoff.md)と[停止監視](docs/watchdog.md)を行います。
-4. [動作検証](docs/testing.md)、[独立レビュー](docs/review.md)、[最終監査](docs/audit.md)を経て、[結果](docs/report.md)を報告します。
-
-並列実行や監視には実行環境側で担当の起動・権限分離・定期実行の設定が必要です。Markdown だけで自動化されるものはありません。
-
-以前の[配送先上限のテンプレート](https://github.com/igisu/gemini-automatic-coding/tree/8a289cb7cda5a30204f27b6e38b08498516176dd)は変更前のコミットから参照できます。
+スキル名、各文書の本文、docs 配下の構成、REQ・FEAT・AC の対応と承認手順は、比較表の Gemini シートを基にした社内向けの例です。
